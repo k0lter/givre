@@ -1,0 +1,19 @@
+[package]
+name = "givre"
+version = "1.0.0"
+edition = "2024"
+description = "Freeze a Maildir into an offline HTML archive"
+license = "MIT"
+
+[dependencies]
+ammonia = "4.2.5"
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+gilt = "2.3"
+mail-parser = "0.11.9"
+minijinja = { version = "3.1.0", features = ["serde"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+uuid = { version = "1.29.3", features = ["v5"] }

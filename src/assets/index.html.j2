@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto" data-page-size="{{ page_size }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Givre</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brandwrap">
+    <p class="brand">givre</p>
+    <p class="archive">{{ archive }}</p>
+  </div>
+  <div class="tools">
+    <button type="button" id="back" data-i18n="back" hidden>Back</button>
+    <div class="menu">
+      <button type="button" class="iconbtn" data-i18n-label="format" aria-label="Format" aria-expanded="false" aria-haspopup="menu" aria-controls="formatmenu">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M4 2.2h5.2L12.8 6v7.8H4z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M9.2 2.4V6H12.6M6 8.6h4.2M6 11h4.2"/></svg>
+      </button>
+      <div class="pop" id="formatmenu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-part="html" data-i18n="html" aria-checked="true">HTML</button>
+        <button type="button" role="menuitemradio" data-part="text" data-i18n="text" aria-checked="false">Text</button>
+        {% if source %}
+        <button type="button" role="menuitemradio" data-part="source" data-i18n="source" aria-checked="false">Source</button>
+        {% endif %}
+      </div>
+    </div>
+    <div class="menu">
+      <button type="button" class="iconbtn" data-i18n-label="theme" aria-label="Theme" aria-expanded="false" aria-haspopup="menu" aria-controls="thememenu">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" d="M8 2.8a5.2 5.2 0 0 1 0 10.4z"/></svg>
+      </button>
+      <div class="pop" id="thememenu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme="auto" data-i18n="themeAuto" aria-checked="true">Auto</button>
+        <button type="button" role="menuitemradio" data-theme="light" data-i18n="themeLight" aria-checked="false">Light</button>
+        <button type="button" role="menuitemradio" data-theme="dark" data-i18n="themeDark" aria-checked="false">Dark</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button type="button" class="iconbtn" data-i18n-label="language" aria-label="Language" aria-expanded="false" aria-haspopup="menu" aria-controls="langmenu">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="8" cy="8" rx="2.4" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M2.8 8h10.4"/></svg>
+      </button>
+      <div class="pop" id="langmenu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-lang="en" lang="en" aria-checked="true">English</button>
+        <button type="button" role="menuitemradio" data-lang="zh" lang="zh">中文</button>
+        <button type="button" role="menuitemradio" data-lang="hi" lang="hi">हिन्दी</button>
+        <button type="button" role="menuitemradio" data-lang="es" lang="es">Español</button>
+        <button type="button" role="menuitemradio" data-lang="fr" lang="fr">Français</button>
+        <button type="button" role="menuitemradio" data-lang="ar" lang="ar">العربية</button>
+        <button type="button" role="menuitemradio" data-lang="bn" lang="bn">বাংলা</button>
+        <button type="button" role="menuitemradio" data-lang="pt" lang="pt">Português</button>
+        <button type="button" role="menuitemradio" data-lang="ru" lang="ru">Русский</button>
+        <button type="button" role="menuitemradio" data-lang="ur" lang="ur">اردو</button>
+        <button type="button" role="menuitemradio" data-lang="id" lang="id">Indonesia</button>
+        <button type="button" role="menuitemradio" data-lang="de" lang="de">Deutsch</button>
+        <button type="button" role="menuitemradio" data-lang="cs" lang="cs">Čeština</button>
+        <button type="button" role="menuitemradio" data-lang="el" lang="el">Ελληνικά</button>
+        <button type="button" role="menuitemradio" data-lang="hu" lang="hu">Magyar</button>
+        <button type="button" role="menuitemradio" data-lang="it" lang="it">Italiano</button>
+        <button type="button" role="menuitemradio" data-lang="nl" lang="nl">Nederlands</button>
+        <button type="button" role="menuitemradio" data-lang="pl" lang="pl">Polski</button>
+        <button type="button" role="menuitemradio" data-lang="ro" lang="ro">Română</button>
+        <button type="button" role="menuitemradio" data-lang="sv" lang="sv">Svenska</button>
+        <button type="button" role="menuitemradio" data-lang="ja" lang="ja">日本語</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="panes" data-pane="folders">
+  <section id="folderpane">
+    <div class="listhead">
+      <input id="folderfilter" type="search" data-i18n-placeholder="folderFilter" placeholder="Filter folders" autocomplete="off">
+    </div>
+    <nav id="folders" data-i18n-label="folders"></nav>
+  </section>
+  <div class="gutter" data-gutter="folders"></div>
+  <section id="listpane">
+    <div class="listhead">
+      <input id="filter" type="search" data-i18n-placeholder="filter" placeholder="Filter sender, recipients, subject" autocomplete="off">
+      <p id="listmeta"></p>
+    </div>
+    <div id="list"><div id="listinner"></div></div>
+    <div id="pager" hidden>
+      <button type="button" id="prev" data-i18n="prev">Previous</button>
+      <span id="pagelabel"></span>
+      <button type="button" id="next" data-i18n="next">Next</button>
+    </div>
+  </section>
+  <div class="gutter" data-gutter="list"></div>
+  <section id="read">
+    <p id="emptyread" class="emptyread" data-i18n="emptyRead">Select a message</p>
+    <iframe id="frame" title="Message" hidden></iframe>
+  </section>
+</div>
+<p class="hint" data-i18n="hint">/ filter, up and down to move</p>
+<script src="assets/lang/en.js"></script>
+<script src="assets/lang/zh.js"></script>
+<script src="assets/lang/hi.js"></script>
+<script src="assets/lang/es.js"></script>
+<script src="assets/lang/fr.js"></script>
+<script src="assets/lang/ar.js"></script>
+<script src="assets/lang/bn.js"></script>
+<script src="assets/lang/pt.js"></script>
+<script src="assets/lang/ru.js"></script>
+<script src="assets/lang/ur.js"></script>
+<script src="assets/lang/id.js"></script>
+<script src="assets/lang/de.js"></script>
+<script src="assets/lang/cs.js"></script>
+<script src="assets/lang/el.js"></script>
+<script src="assets/lang/hu.js"></script>
+<script src="assets/lang/it.js"></script>
+<script src="assets/lang/nl.js"></script>
+<script src="assets/lang/pl.js"></script>
+<script src="assets/lang/ro.js"></script>
+<script src="assets/lang/sv.js"></script>
+<script src="assets/lang/ja.js"></script>
+<script src="assets/app.js"></script>
+<script src="data/tree.js"></script>
+</body>
+</html>

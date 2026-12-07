@@ -1,0 +1,40 @@
+<div class="mailhead">
+{% if subject %}
+<h1 class="subject">{{ subject }}</h1>
+{% else %}
+<h1 class="subject" data-i18n="noSubject">(no subject)</h1>
+{% endif %}
+<dl>
+{% for row in rows %}
+<div class="hrow">{% if row.key %}<dt data-i18n="{{ row.key }}">{{ row.label }}</dt>{% else %}<dt>{{ row.label }}</dt>{% endif %}<dd>{% if row.time %}<time datetime="{{ row.time }}">{{ row.time }}</time>{% else %}{{ row.value }}{% endif %}</dd></div>
+{% endfor %}
+</dl>
+{% if extra %}
+<details class="more"><summary data-i18n="more">More headers</summary><dl>
+{% for row in extra %}
+<div class="hrow"><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div>
+{% endfor %}
+</dl></details>
+{% endif %}
+</div>
+{% if attachments %}
+<section class="atts"><h2 data-i18n="attachments">Attachments</h2><ul>
+{% for file in attachments %}
+<li><a href="a/{{ file.file }}" target="_blank" rel="noopener noreferrer">{{ file.name }}</a> <span class="size">{{ file.size }}</span></li>
+{% endfor %}
+</ul></section>
+{% endif %}
+<div id="givre-html">
+{% if html is defined %}
+{{ html }}
+{% elif text is defined %}
+<pre class="plain">{{ text }}</pre>
+{% else %}
+<p data-i18n="noText">This message has no plain text part.</p>
+{% endif %}
+</div>
+{% if text is defined %}
+<pre id="givre-text" hidden>{{ text }}</pre>
+{% else %}
+<p id="givre-text" data-i18n="noText" hidden>This message has no plain text part.</p>
+{% endif %}

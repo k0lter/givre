@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<link rel="stylesheet" href="{{ prefix }}assets/message.css">
+<title>{{ title }}</title>
+</head>
+<body>
+{% if source is defined %}
+<pre class="source">{{ source }}</pre>
+{% else %}
+{{ body }}
+{% endif %}
+<script src="{{ prefix }}assets/lang/en.js"></script>
+<script src="{{ prefix }}assets/lang/zh.js"></script>
+<script src="{{ prefix }}assets/lang/hi.js"></script>
+<script src="{{ prefix }}assets/lang/es.js"></script>
+<script src="{{ prefix }}assets/lang/fr.js"></script>
+<script src="{{ prefix }}assets/lang/ar.js"></script>
+<script src="{{ prefix }}assets/lang/bn.js"></script>
+<script src="{{ prefix }}assets/lang/pt.js"></script>
+<script src="{{ prefix }}assets/lang/ru.js"></script>
+<script src="{{ prefix }}assets/lang/ur.js"></script>
+<script src="{{ prefix }}assets/lang/id.js"></script>
+<script src="{{ prefix }}assets/lang/de.js"></script>
+<script src="{{ prefix }}assets/lang/cs.js"></script>
+<script src="{{ prefix }}assets/lang/el.js"></script>
+<script src="{{ prefix }}assets/lang/hu.js"></script>
+<script src="{{ prefix }}assets/lang/it.js"></script>
+<script src="{{ prefix }}assets/lang/nl.js"></script>
+<script src="{{ prefix }}assets/lang/pl.js"></script>
+<script src="{{ prefix }}assets/lang/ro.js"></script>
+<script src="{{ prefix }}assets/lang/sv.js"></script>
+<script src="{{ prefix }}assets/lang/ja.js"></script>
+<script src="{{ prefix }}assets/message.js"></script>
+</body>
+</html>
